@@ -1,5 +1,5 @@
 text = ("id,город\n1,Азов\n2,Шахты")
-yaml = ["# отчёт", "title: Отчёт за март", "decimals: 1", "active: true", "columns:"]
+yaml = ["# отчёт", "title: Отчёт за март", "decimals: 1", "active: true",  "columns:", "  - город", "  - цена"]
 def csv_to_records(text):
     data = []
     head, *lines = text.split ('\n')
@@ -16,14 +16,33 @@ print (csv_to_records(text))
 
 def parse_settings(yaml):
     records = {}
+
     for line in yaml:
-        if line[0] == '#':
+        line = line.strip()
+
+        if line == "" or line[0] == '#':
             continue
-        key, value = line.split(':')
-        records[key] = value.strip
-    return  records
+
+        if line.startswith('- '):
+            records["columns"].append(line[2:])
+        else:
+            key, value = line.split(':')
+            key = key.strip()
+            value = value.strip()
+
+            if value == "":
+                records[key] = []
+            elif value == 'true' or value == 'yes':
+                records[key] = True
+            elif value == 'false' or value == 'no':
+                records[key] = False
+            elif value.isdigit():
+                records[key] = int(value)
+            else:
+                records[key] = value
+
+    return records
 
 print(parse_settings(yaml))
-         
-        
+
              
