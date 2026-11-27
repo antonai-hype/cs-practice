@@ -1,19 +1,28 @@
 import json
 text = ("id,город\n1,Азов\n2,Шахты")
 yaml = ["# отчёт", "title: Отчёт за март", "decimals: 1", "active: true",  "columns:", "  - город", "  - цена"]
+
 def csv_to_records(text):
     data = []
-    head, *lines = text.split ('\n')
-    head = head.split(',')
-    for line in lines:
+    lines = text.splitlines()
+
+    head = lines[0].split(',')
+    head = [item.strip() for item in head]
+
+    for line in lines[1:]:
+        if line.strip() == "":
+            continue
+
         line = line.split(',')
         record = {}
+
         for i in range(len(line)):
-            record[head[i]] = line [i]
-        data.append(record)         
+            record[head[i]] = line[i].strip()
+
+        data.append(record)
+
     return data
 
-print (csv_to_records(text))
 
 def parse_settings(yaml):
     records = {}
