@@ -5,24 +5,24 @@ def  make_hours()-> list[int]:
     
     mass = np.arange(0, 22, 3)
     
-    return mass
+    return mass.tolist()
 
 def vector_report(values: list[float])->dict:
     values = np.asarray(values, dtype=float)
-    
+
     return {
-        'third': values[2],
-        'last': values[-1],
-        'middle': values[2: 6].tolist(),
-        'every_second': values[0:6:2].tolist(),
-        "reversed": values[7:0:-1].tolist()
-    } 
+    'third': float(values[2]),
+    'last': float(values[-1]),
+    'middle': values[2:6].tolist(),
+    'every_second': values[::2].tolist(),
+    'reversed': values[::-1].tolist()
+    }
 
 def change_vector(values):
     val_copy = np.asarray(values, dtype=float).copy()
-    val_copy[2:4] = 99
+    val_copy[2:5] = 99
     val_copy[::2] = -1
-    return val_copy
+    return val_copy.tolist()
 
 def cap_above(values, limit):
     val_cop = np.asarray(values, dtype=float).copy()
